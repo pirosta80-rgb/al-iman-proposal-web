@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proposal Digital Renovasi Masjid Al-Iman — Permata Wisata
+      Bekasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet">
+    <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            arabic: ['"Amiri"', 'serif'],
+          },
+          colors: {
+            emerald: {
+              850: '#09432B',
+              900: '#064E3B',
+              950: '#042F24',
+            },
+            gold: {
+              400: '#FBBF24',
+              500: '#D97706',
+              600: '#B45309',
+            }
+          }
+        }
+      }
+    }
+  </script>
+    <style>
+    /* Pola geometris islami halus untuk latar hero */
+    .islamic-pattern {
+      background-color: #064E3B;
+      background-image: radial-gradient(rgba(251, 191, 36, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(251, 191, 36, 0.08) 1px, #064E3B 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Styling khusus saat mode cetak / simpan PDF */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .print-break { page-break-before: always; }
+    }
+  </style>
+  </head>
+  <body
+    class="bg-stone-50 text-slate-800 antialiased selection:bg-emerald-900 selection:text-amber-300">
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toast"
+      class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none no-print">
+      <div
+        class="bg-emerald-950 text-white border border-amber-400/40 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3">
+        <span
+          class="w-7 h-7 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor"
+            stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round"
+              stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+        </span>
+        <p id="toastMessage" class="text-sm font-medium">Berhasil disalin ke
+          clipboard</p>
+      </div>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header
+      class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 md:h-20">
+          <!-- Brand / Logo Masjid -->
+          <a href="#beranda" class="flex items-center gap-3 group">
+            <div
+              class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-emerald-900 border border-amber-400/50 flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+              <!-- Custom SVG Logo Kubah Masjid Al-Iman -->
+              <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24"
+                fill="currentColor">
+                <path
+                  d="M12 2C11.4 2 11 2.4 11 3V4.1C8.2 4.6 6 7 6 10V11H4V21H9V16C9 14.3 10.3 13 12 13C13.7 13 15 14.3 15 16V21H20V11H18V10C18 7 15.8 4.6 13 4.1V3C13 2.4 12.6 2 12 2ZM8 10C8 7.8 9.8 6 12 6C14.2 6 16 7.8 16 10V11H8V10Z" />
+              </svg>
+            </div>
+            <div>
+              <span
+                class="block text-sm md:text-base font-extrabold text-emerald-950 tracking-tight leading-none">MASJID
+                AL-IMAN</span>
+              <span
+                class="block text-[11px] md:text-xs font-medium text-amber-700 mt-1">Permata
+                Wisata • Kota Bekasi</span>
+            </div>
+          </a>
+
+          <!-- Desktop Navigation -->
+          <nav
+            class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+            <a href="#urgensi" class="hover:text-emerald-900 transition">Latar
+              Belakang</a>
+            <a href="#desain" class="hover:text-emerald-900 transition">Desain &
+              Denah</a>
+            <a href="#rab" class="hover:text-emerald-900 transition">Rincian
+              RAB</a>
+            <a href="#transparansi"
+              class="hover:text-emerald-900 transition">Transparansi</a>
+            <a href="#kepanitiaan"
+              class="hover:text-emerald-900 transition">Kepanitiaan</a>
+          </nav>
+
+          <!-- Actions -->
+          <div class="flex items-center gap-2 sm:gap-3">
+            <button onclick="toggleSimulationDrawer()"
+              title="Mode Simulasi Presentasi DKM"
+              class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor"
+                stroke-width="2" viewBox="0 0 24 24"><path
+                  stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" /></svg>
+              Simulasi
+            </button>
+            <a href="#donasi"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-900 text-white hover:bg-emerald-800 shadow-md shadow-emerald-950/15 transition">
+              <span>Salurkan Donasi</span>
+              <svg class="w-4 h-4 text-amber-400" fill="none"
+                stroke="currentColor" stroke-width="2.5"
+                viewBox="0 0 24 24"><path stroke-linecap="round"
+                  stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+            </a>
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" onclick="toggleMobileMenu()"
+              class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-stone-100"
+              aria-label="Buka Menu">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor"
+                stroke-width="2" viewBox="0 0 24 24"><path
+                  stroke-linecap="round" stroke-linejoin="round"
+                  d="M4 6h16M4 12h16M4 18h16" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Navigation -->
+      <div id="mobileMenu"
+        class="hidden lg:hidden bg-white border-t border-stone-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+        <a href="#urgensi" onclick="toggleMobileMenu()"
+          class="block py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">1.
+          Latar Belakang & Urgensi</a>
+        <a href="#desain" onclick="toggleMobileMenu()"
+          class="block py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">2.
+          Rencana Desain & Denah</a>
+        <a href="#rab" onclick="toggleMobileMenu()"
+          class="block py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">3.
+          Rincian RAB (Rp 926,16 Juta)</a>
+        <a href="#transparansi" onclick="toggleMobileMenu()"
+          class="block py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">4.
+          Transparansi & Laporan Kas</a>
+        <a href="#kepanitiaan" onclick="toggleMobileMenu()"
+          class="block py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">5.
+          Susunan Panitia & Kontak</a>
+        <div
+          class="pt-2 border-t border-stone-100 flex items-center justify-between">
+          <button onclick="toggleSimulationDrawer(); toggleMobileMenu();"
+            class="w-full py-2.5 px-3 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+            Buka Panel Simulasi Presentasi
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Panel Simulasi Presentasi (Untuk Demo Malam Ini ke Ketua DKM) -->
+    <div id="simulationPanel"
+      class="hidden bg-amber-50 border-b border-amber-200 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div
+          class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span
+                class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-amber-500 text-white rounded-md">Mode
+                Presentasi DKM</span>
+              <h3 class="text-sm font-bold text-amber-950">Simulasi Pembaruan
+                Dana Masuk & Progres</h3>
+            </div>
+            <p class="text-xs text-amber-800 mt-0.5">Gunakan penggeser ini saat
+              presentasi untuk menunjukkan bagaimana angka & bar progres
+              otomatis ter-update saat kas masuk.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div
+              class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-amber-200">
+              <label for="simRange"
+                class="text-xs font-semibold text-slate-600">Simulasi
+                Terkumpul:</label>
+              <input id="simRange" type="range" min="0" max="926162414"
+                step="5000000" value="0"
+                oninput="updateSimulatedFund(this.value)"
+                class="w-32 sm:w-44 accent-emerald-800 cursor-pointer" />
+              <span id="simPercentLabel"
+                class="text-xs font-extrabold text-emerald-900 w-11 text-right">8.98%</span>
+            </div>
+            <button onclick="updateSimulatedFund(83159821)"
+              class="px-3 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-stone-300 hover:bg-stone-100">Reset
+              Rp 83.159.821</button>
+            <button onclick="toggleSimulationDrawer()"
+              class="px-3 py-2 rounded-xl text-xs font-semibold bg-amber-900 text-white hover:bg-amber-800">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="beranda"
+      class="islamic-pattern text-white relative overflow-hidden">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 relative z-10">
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Left Content -->
+          <div class="lg:col-span-7 space-y-6">
+            <p
+              class="font-arabic text-2xl sm:text-3xl text-amber-300 tracking-wide">بِسْمِ
+              اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+
+            <!-- Official Document Pill -->
+            <div
+              class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/80 border border-amber-400/30 text-xs text-amber-200">
+              <span
+                class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              <span class="font-semibold">No. Surat: 001/PanPem
+                Al-Iman/XII/2026</span>
+              <span class="text-emerald-400">•</span>
+              <span>Bekasi, 14 Desember 2026</span>
+            </div>
+
+            <h1
+              class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white">
+              Proposal Pengajuan Dana Renovasi <span
+                class="text-amber-300">Masjid Al-Iman</span>
+            </h1>
+
+            <p
+              class="text-emerald-100/90 text-sm sm:text-base leading-relaxed max-w-2xl">
+              Perluasan ruang ibadah utama dan pembangunan kubah untuk menampung
+              pertumbuhan jamaah Shalat Jum'at, Ramadhan, dan kegiatan keislaman
+              warga <strong>Perum. Permata Wisata, RT.04/RW.04, Desa Cimuning,
+                Kec. Mustikajaya, Kota Bekasi</strong>.
+            </p>
+
+            <!-- Key Highlights Badges -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-1 max-w-xl">
+              <div
+                class="bg-emerald-950/60 border border-emerald-700/60 rounded-2xl p-3.5">
+                <span
+                  class="block text-[11px] uppercase tracking-wider text-emerald-300">Berdiri
+                  Sejak</span>
+                <span
+                  class="block text-lg sm:text-xl font-extrabold text-white mt-0.5">2012</span>
+                <span class="block text-[11px] text-emerald-200/80">Lahan Fasum
+                  RT.04</span>
+              </div>
+              <div
+                class="bg-emerald-950/60 border border-emerald-700/60 rounded-2xl p-3.5">
+                <span
+                  class="block text-[11px] uppercase tracking-wider text-emerald-300">Luas
+                  Rencana</span>
+                <span
+                  class="block text-lg sm:text-xl font-extrabold text-white mt-0.5">240
+                  m²</span>
+                <span class="block text-[11px] text-emerald-200/80">16m × 15m +
+                  Kubah</span>
+              </div>
+              <div
+                class="bg-emerald-950/60 border border-emerald-700/60 rounded-2xl p-3.5">
+                <span
+                  class="block text-[11px] uppercase tracking-wider text-emerald-300">Item
+                  Pekerjaan</span>
+                <span
+                  class="block text-lg sm:text-xl font-extrabold text-amber-300 mt-0.5">9
+                  Tahap</span>
+                <span class="block text-[11px] text-emerald-200/80">RAB
+                  Terverifikasi</span>
+              </div>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div
+              class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+              <a href="#donasi"
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/20 transition">
+                <span>Salurkan Infaq / Donasi</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor"
+                  stroke-width="2.5" viewBox="0 0 24 24"><path
+                    stroke-linecap="round" stroke-linejoin="round"
+                    d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+              </a>
+              <a href="#rab"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-emerald-950/70 hover:bg-emerald-950 text-white border border-emerald-600/70 font-bold text-sm sm:text-base transition">
+                <svg class="w-5 h-5 text-amber-300" fill="none"
+                  stroke="currentColor" stroke-width="2"
+                  viewBox="0 0 24 24"><path stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                <span>Lihat Rincian RAB</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Card: Ringkasan Anggaran & Progres Dana -->
+          <div class="lg:col-span-5">
+            <div
+              class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl border border-amber-200/60 relative">
+              <div
+                class="flex items-center justify-between gap-2 pb-4 border-b border-stone-100">
+                <div>
+                  <span
+                    class="text-xs font-bold uppercase tracking-wider text-emerald-800">Ringkasan
+                    Kebutuhan Anggaran</span>
+                  <p class="text-xs text-slate-500 mt-0.5">Berdasarkan Lampiran
+                    1 RAB Resmi</p>
+                </div>
+                <span
+                  class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-200">
+                  Tahun 2026
+                </span>
+              </div>
+
+              <!-- Total Kebutuhan -->
+              <div class="mt-5">
+                <span class="text-xs font-semibold text-slate-500">Total
+                  Estimasi Biaya Renovasi</span>
+                <div
+                  class="text-2xl sm:text-3xl font-extrabold text-emerald-950 tracking-tight mt-1">
+                  Rp 926.162.414
+                </div>
+                <p class="text-[11px] text-slate-500 italic mt-1">
+                  "Sembilan ratus dua puluh enam juta seratus enam puluh dua ribu empat ratus empat belas rupiah"
+                </p>
+              </div>
+
+              <!-- Progress Bar -->
+              <div
+                class="mt-6 bg-stone-50 rounded-2xl p-4 border border-stone-200/80">
+                <div
+                  class="flex items-center justify-between text-xs font-bold mb-2">
+                  <span class="text-emerald-900">Progres Penghimpunan
+                    Dana</span>
+                  <span id="heroProgressPercent"
+                    class="text-amber-700">15.7%</span>
+                </div>
+                <div
+                  class="w-full h-3.5 bg-stone-200 rounded-full overflow-hidden">
+                  <div id="heroProgressBar"
+                    class="h-full bg-gradient-to-r from-emerald-800 to-amber-500 rounded-full transition-all duration-300"
+                    style="width: 15.7%;"></div>
+                </div>
+
+                <div
+                  class="grid grid-cols-2 gap-3 mt-4 pt-3 border-t border-stone-200/70">
+                  <div>
+                    <span class="block text-[11px] text-slate-500">Dana
+                      Terkumpul (Simulasi)</span>
+                    <span id="heroCollectedAmount"
+                      class="block text-sm sm:text-base font-extrabold text-emerald-800 mt-0.5">Rp
+                      145.000.000</span>
+                  </div>
+                  <div class="text-right">
+                    <span class="block text-[11px] text-slate-500">Kekurangan
+                      Dana</span>
+                    <span id="heroRemainingAmount"
+                      class="block text-sm sm:text-base font-extrabold text-amber-700 mt-0.5">Rp
+                      781.162.414</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Rekening Quick Box -->
+              <div
+                class="mt-5 p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 flex items-center justify-between gap-3">
+                <div>
+                  <span
+                    class="block text-[11px] font-bold text-emerald-900">Bank
+                    Syariah Indonesia (BSI)</span>
+                  <span
+                    class="block text-base sm:text-lg font-extrabold text-slate-900 tracking-wider font-mono mt-0.5">7398997098</span>
+                  <span class="block text-[11px] text-slate-600">a.n.
+                    Pembangunan Al-Iman Permata Wisata</span>
+                </div>
+                <button
+                  onclick="copyText('7398997098', 'Nomor rekening BSI 7398997098 berhasil disalin!')"
+                  class="px-3.5 py-2.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold shrink-0 transition shadow-sm">
+                  Salin
+                </button>
+              </div>
+
+              <div
+                class="mt-4 flex items-center justify-between text-[11px] text-slate-500">
+                <span>Disahkan oleh Ketua DKM & Panitia</span>
+                <button onclick="window.print()"
+                  class="inline-flex items-center gap-1 font-bold text-emerald-900 hover:underline no-print">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor"
+                    stroke-width="2" viewBox="0 0 24 24"><path
+                      stroke-linecap="round" stroke-linejoin="round"
+                      d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
+                  Cetak / Simpan PDF
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: LATAR BELAKANG & URGENSI RENOVASI -->
+    <section id="urgensi"
+      class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span
+          class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-900">I.
+          Pendahuluan & Urgensi</span>
+        <h2
+          class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mt-3">
+          Mengapa Renovasi Masjid Al-Iman Mendesak Dilakukan?
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+          Sejak awal berdiri pada tahun 2012 dengan luas bangunan utama hanya
+          <strong>5 m × 6 m</strong>, pertumbuhan warga Perum. Permata Wisata
+          terus meningkat pesat sehingga daya tampung masjid saat ini tidak lagi
+          memadai.
+        </p>
+      </div>
+
+      <!-- 3 Kartu Masalah Utama di Lapangan -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+        <div
+          class="bg-white rounded-3xl p-6 border border-stone-200/90 shadow-sm hover:shadow-md transition">
+          <div
+            class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor"
+              stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Jamaah Shalat Jum'at
+            Meluber</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Setiap pelaksanaan Shalat Jum'at—terlebih saat bertepatan dengan
+            hari libur nasional—banyak jamaah terpaksa shalat di luar area
+            bangunan utama.
+          </p>
+        </div>
+
+        <div
+          class="bg-white rounded-3xl p-6 border border-stone-200/90 shadow-sm hover:shadow-md transition">
+          <div
+            class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor"
+              stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Kendala Cuaca Panas &
+            Hujan</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Penambahan selasar/sayap kanopi sebelumnya masih belum mencukupi,
+            sehingga kekhusyukan ibadah jamaah di pelataran sering terganggu
+            terik matahari maupun hujan.
+          </p>
+        </div>
+
+        <div
+          class="bg-white rounded-3xl p-6 border border-stone-200/90 shadow-sm hover:shadow-md transition">
+          <div
+            class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor"
+              stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Membludak Saat Ramadhan &
+            PHBI</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Pada Shalat Isya & Tarawih di bulan suci Ramadhan serta acara
+            Peringatan Hari Besar Islam (PHBI), jamaah memadati halaman
+            pelataran masjid.
+          </p>
+        </div>
+      </div>
+
+      <!-- Jejak Perjalanan Pembangunan (Timeline 2012 - 2026) -->
+      <div
+        class="mt-12 bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm">
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 border-b border-stone-100">
+          <div>
+            <span
+              class="text-xs font-bold uppercase tracking-wider text-amber-700">Lampiran
+              3 • Dokumentasi Sejarah</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-1">Jejak Perjalanan
+              Masjid Al-Iman (2012 – 2026)</h3>
+          </div>
+          <span class="text-xs font-medium text-slate-500">Tanah Fasum
+            RT.04/RW.04 Perum. Permata Wisata</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
+          <!-- 2012 -->
+          <div
+            class="relative p-5 rounded-2xl bg-stone-50 border border-stone-200/80">
+            <span
+              class="inline-block px-2.5 py-1 rounded-lg bg-slate-800 text-white text-xs font-extrabold">Tahun
+              2012</span>
+            <h4 class="text-base font-bold text-slate-900 mt-3">Awal Berdiri
+              Mushola</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Bangunan awal berdiri di atas lahan fasum warga dengan ukuran
+              ruang utama <strong>5 m × 6 m</strong>.
+            </p>
+          </div>
+
+          <!-- 2018 -->
+          <div
+            class="relative p-5 rounded-2xl bg-stone-50 border border-stone-200/80">
+            <span
+              class="inline-block px-2.5 py-1 rounded-lg bg-slate-800 text-white text-xs font-extrabold">Tahun
+              2018</span>
+            <h4 class="text-base font-bold text-slate-900 mt-3">Perluasan
+              Bangunan Tahap 1</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Penambahan struktur dinding lengkung dan sayap kanopi samping saat
+              status masih berupa mushola.
+            </p>
+          </div>
+
+          <!-- 2019 -->
+          <div
+            class="relative p-5 rounded-2xl bg-stone-50 border border-stone-200/80">
+            <span
+              class="inline-block px-2.5 py-1 rounded-lg bg-slate-800 text-white text-xs font-extrabold">Tahun
+              2019</span>
+            <h4 class="text-base font-bold text-slate-900 mt-3">Pembuatan Teras
+              Depan</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Pengecoran teras depan dan penataan selasar untuk menampung
+              tambahan jamaah harian dan Jum'at.
+            </p>
+          </div>
+
+          <!-- 2026 -->
+          <div
+            class="relative p-5 rounded-2xl bg-emerald-900 text-white border border-amber-400/50 shadow-md">
+            <span
+              class="inline-block px-2.5 py-1 rounded-lg bg-amber-400 text-emerald-950 text-xs font-extrabold">Target
+              2026</span>
+            <h4 class="text-base font-bold text-white mt-3">Renovasi Utama &
+              Kubah</h4>
+            <p class="text-xs text-emerald-100 mt-1.5 leading-relaxed">
+              Pembangunan konstruksi beton 240 m², kubah galvalum Ø 5 m, fasad
+              terawangan GRC, dan penataan area wudhu.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: RENCANA DESAIN & DENAH ARSITEKTUR -->
+    <section id="desain" class="py-16 md:py-24 bg-emerald-950 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <span
+              class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/30">Lampiran
+              2 • Rencana Desain</span>
+            <h2
+              class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-3">
+              Denah Rencana & Tampak Arsitektur Masjid
+            </h2>
+            <p class="text-emerald-100/80 text-sm sm:text-base mt-3">
+              Dirancang agar ruang sholat utama lebih luas, sirkulasi udara
+              maksimal dengan dinding terawangan GRC, serta pemisahan area wudhu
+              pria dan wanita yang tertata.
+            </p>
+          </div>
+
+          <!-- Tab Switcher Gambar Kerja -->
+          <div
+            class="inline-flex p-1.5 rounded-2xl bg-emerald-900/90 border border-emerald-700/70 self-start">
+            <button id="tabBtnDenah" onclick="switchDesignTab('denah')"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-emerald-950 transition">
+              Denah Rencana
+            </button>
+            <button id="tabBtnTampak" onclick="switchDesignTab('tampak')"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-emerald-100 hover:text-white transition">
+              Tampak Samping Utara
+            </button>
+            <button id="tabBtnSpek" onclick="switchDesignTab('spek')"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-emerald-100 hover:text-white transition">
+              Spesifikasi Teknis
+            </button>
+          </div>
+        </div>
+
+        <!-- Design Content Container -->
+        <div
+          class="mt-10 bg-white text-slate-800 rounded-3xl p-5 sm:p-8 shadow-2xl">
+
+          <!-- TAB 1: DENAH RENCANA (Interactive Architectural Blueprint SVG) -->
+          <div id="designTabDenah"
+            class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div
+              class="lg:col-span-8 bg-stone-50 rounded-2xl p-4 sm:p-6 border border-stone-200 overflow-x-auto">
+              <div class="min-w-[520px]">
+                <div
+                  class="flex items-center justify-between text-xs font-bold text-slate-500 mb-3">
+                  <span>DENAH RENCANA MASJID AL-IMAN (SKALA PROPORSI)</span>
+                  <span>Arah Kiblat: Barat (Kiri)</span>
+                </div>
+                <!-- Crisp Vector Architectural Floor Plan based on Page 9 -->
+                <svg viewBox="0 0 760 440"
+                  class="w-full h-auto rounded-xl bg-white border border-stone-300 p-2">
+                  <!-- Dimension Lines Top -->
+                  <line x1="80" y1="25" x2="540" y2="25" stroke="#64748b"
+                    stroke-width="1" />
+                  <text x="310" y="19" text-anchor="middle" font-size="11"
+                    font-weight="bold" fill="#334155">15.000 mm (15 Meter) +
+                    1.200 mm Mihrab</text>
+
+                  <!-- Mihrab Box -->
+                  <rect x="45" y="130" width="35" height="110" fill="#fef3c7"
+                    stroke="#064e3b" stroke-width="2.5" />
+                  <text x="62" y="185" text-anchor="middle" font-size="10"
+                    font-weight="bold" fill="#064e3b"
+                    transform="rotate(-90 62 185)">MIHRAB +0.65</text>
+
+                  <!-- Main Ruang Sholat -->
+                  <rect x="80" y="65" width="310" height="240" fill="#ecfdf5"
+                    stroke="#064e3b" stroke-width="3" />
+                  <text x="235" y="175" text-anchor="middle" font-size="16"
+                    font-weight="800" fill="#064e3b">RUANG SHOLAT UTAMA</text>
+                  <text x="235" y="195" text-anchor="middle" font-size="11"
+                    font-weight="600" fill="#047857">Elevasi +0.65 • Lantai
+                    Granit 60×60</text>
+
+                  <!-- Structural Columns 40/40 -->
+                  <rect x="178" y="140" width="10" height="10" fill="#064e3b" />
+                  <rect x="282" y="140" width="10" height="10" fill="#064e3b" />
+                  <rect x="178" y="220" width="10" height="10" fill="#064e3b" />
+                  <rect x="282" y="220" width="10" height="10" fill="#064e3b" />
+
+                  <!-- Gudang -->
+                  <rect x="80" y="305" width="110" height="35" fill="#f1f5f9"
+                    stroke="#064e3b" stroke-width="2" />
+                  <text x="135" y="326" text-anchor="middle" font-size="10"
+                    font-weight="bold" fill="#334155">GUDANG +0.65</text>
+
+                  <!-- Selasar Utara -->
+                  <rect x="80" y="38" width="310" height="27" fill="#f8fafc"
+                    stroke="#475569" stroke-width="1.5" />
+                  <text x="235" y="55" text-anchor="middle" font-size="10"
+                    font-weight="bold" fill="#475569">SELASAR UTARA
+                    (+0.60)</text>
+
+                  <!-- Selasar Timur -->
+                  <rect x="390" y="38" width="105" height="302" fill="#f8fafc"
+                    stroke="#475569" stroke-width="2" />
+                  <text x="442" y="185" text-anchor="middle" font-size="11"
+                    font-weight="bold" fill="#475569"
+                    transform="rotate(-90 442 185)">SELASAR TIMUR (+0.60)</text>
+
+                  <!-- Area Penunjang Selatan/Timur (Wudhu & Marbot) -->
+                  <rect x="495" y="235" width="95" height="105" fill="#eff6ff"
+                    stroke="#1e40af" stroke-width="2" />
+                  <text x="542" y="275" text-anchor="middle" font-size="9.5"
+                    font-weight="bold" fill="#1e3a8a">R. WUDHU</text>
+                  <text x="542" y="288" text-anchor="middle" font-size="9"
+                    font-weight="600" fill="#1e40af">Laki-laki & Wanita</text>
+                  <text x="542" y="303" text-anchor="middle" font-size="8.5"
+                    fill="#475569">+ Toilet (+0.20)</text>
+
+                  <rect x="590" y="235" width="120" height="105" fill="#fefce8"
+                    stroke="#854d0e" stroke-width="2" />
+                  <text x="650" y="282" text-anchor="middle" font-size="10"
+                    font-weight="bold" fill="#713f12">R. MARBOT & TOILET</text>
+                  <text x="650" y="297" text-anchor="middle" font-size="9"
+                    fill="#854d0e">Elevasi +0.30</text>
+
+                  <!-- Partisi Dinding Roster -->
+                  <line x1="495" y1="228" x2="710" y2="228" stroke="#b45309"
+                    stroke-width="4" stroke-dasharray="6,3" />
+                  <text x="602" y="220" text-anchor="middle" font-size="9.5"
+                    font-weight="bold" fill="#b45309">PARTISI DINDING
+                    ROSTER</text>
+
+                  <!-- Halaman -->
+                  <rect x="495" y="38" width="215" height="182" fill="#f0fdf4"
+                    stroke="#86efac" stroke-width="1.5"
+                    stroke-dasharray="4,4" />
+                  <text x="602" y="125" text-anchor="middle" font-size="12"
+                    font-weight="bold" fill="#166534">HALAMAN MASJID
+                    (±0.00)</text>
+                  <text x="602" y="143" text-anchor="middle" font-size="10"
+                    fill="#15803d">Akses Masuk Utama</text>
+
+                  <!-- Dimension Bottom -->
+                  <text x="395" y="375" text-anchor="middle" font-size="11"
+                    font-weight="bold" fill="#334155">Total Panjang Area
+                    Bangunan & Penunjang: 26.925 mm (±27 Meter)</text>
+                  <text x="395" y="395" text-anchor="middle" font-size="10"
+                    fill="#64748b">Lebar Bangunan Utama: 16.000 mm (16
+                    Meter)</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 space-y-4">
+              <h3 class="text-xl font-bold text-slate-900">Tata Ruang
+                Fungsional</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Berdasarkan gambar kerja <strong>Lampiran 2</strong>, tata ruang
+                dirancang memaksimalkan kapasitas shaf sholat sekaligus
+                memisahkan area suci dengan fasilitas penunjang:
+              </p>
+              <ul class="space-y-3 text-sm">
+                <li class="flex items-start gap-2.5">
+                  <span
+                    class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-900 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <span><strong>Ruang Sholat Utama (+0.65):</strong> Bentang
+                    luas dengan struktur kolom 40/40 dan mihrab
+                    terintegrasi.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span
+                    class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-900 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <span><strong>Selasar Timur & Utara (+0.60):</strong> Ruang
+                    limpahan jamaah Jum'at dan kajian yang teduh dan
+                    lapang.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span
+                    class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-900 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <span><strong>Area Wudhu & Marbot Terpisah:</strong>
+                    Dilengkapi partisi dinding roster agar privasi jamaah
+                    perempuan dan laki-laki terjaga.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- TAB 2: TAMPAK SAMPING UTARA (Interactive Elevation SVG) -->
+          <div id="designTabTampak"
+            class="hidden grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div
+              class="lg:col-span-8 bg-stone-50 rounded-2xl p-4 sm:p-6 border border-stone-200 overflow-x-auto">
+              <div class="min-w-[520px]">
+                <div
+                  class="flex items-center justify-between text-xs font-bold text-slate-500 mb-3">
+                  <span>TAMPAK SAMPING (UTARA) — ELEVASI & FASAD</span>
+                  <span>Puncak Lafaz Allah: EL. +13.000</span>
+                </div>
+                <!-- Crisp Elevation Drawing SVG based on Page 10 -->
+                <svg viewBox="0 0 760 390"
+                  class="w-full h-auto rounded-xl bg-white border border-stone-300 p-2">
+                  <!-- Ground Line -->
+                  <line x1="30" y1="330" x2="730" y2="330" stroke="#0f172a"
+                    stroke-width="3" />
+
+                  <!-- Left Roster Wall Section (12.000mm) -->
+                  <rect x="60" y="235" width="210" height="95" fill="#fef3c7"
+                    stroke="#78350f" stroke-width="2" />
+                  <rect x="135" y="255" width="45" height="75" fill="#ffffff"
+                    stroke="#78350f" stroke-width="1.5" />
+                  <text x="165" y="225" text-anchor="middle" font-size="10"
+                    font-weight="bold" fill="#78350f">PARTISI DINDING ROSTER
+                    (12.000)</text>
+
+                  <!-- Main Mosque Body (15.000mm) -->
+                  <rect x="270" y="185" width="380" height="145" fill="#f8fafc"
+                    stroke="#064e3b" stroke-width="2.5" />
+                  <!-- Roof / Dak Cornice -->
+                  <rect x="260" y="172" width="405" height="13"
+                    fill="#064e3b" />
+
+                  <!-- Arches & GRC Terawangan -->
+                  <path d="M350 330 V245 Q385 210 420 245 V330" fill="#ecfdf5"
+                    stroke="#064e3b" stroke-width="2" />
+                  <path d="M440 330 V245 Q475 210 510 245 V330" fill="#ecfdf5"
+                    stroke="#064e3b" stroke-width="2" />
+                  <path d="M530 330 V245 Q565 210 600 245 V330" fill="#ecfdf5"
+                    stroke="#064e3b" stroke-width="2" />
+
+                  <!-- Signage on Facade -->
+                  <text x="310" y="218" text-anchor="middle" font-size="10"
+                    font-weight="800" fill="#064e3b">MASJID</text>
+                  <text x="310" y="230" text-anchor="middle" font-size="10"
+                    font-weight="800" fill="#064e3b">AL-IMAN</text>
+                  <text x="310" y="241" text-anchor="middle" font-size="7"
+                    font-weight="bold" fill="#b45309">PERMATA WISATA</text>
+
+                  <!-- Drum / Leher Kubah -->
+                  <rect x="445" y="135" width="160" height="37" fill="#fef3c7"
+                    stroke="#064e3b" stroke-width="2" />
+                  <!-- Small Dome Windows -->
+                  <rect x="462" y="145" width="12" height="18" rx="6"
+                    fill="#064e3b" />
+                  <rect x="484" y="145" width="12" height="18" rx="6"
+                    fill="#064e3b" />
+                  <rect x="519" y="145" width="12" height="18" rx="6"
+                    fill="#064e3b" />
+                  <rect x="541" y="145" width="12" height="18" rx="6"
+                    fill="#064e3b" />
+                  <rect x="563" y="145" width="12" height="18" rx="6"
+                    fill="#064e3b" />
+
+                  <!-- Kubah Galvalum Dia. 5m -->
+                  <path d="M450 135 C450 65, 600 65, 600 135 Z" fill="#047857"
+                    stroke="#064e3b" stroke-width="2.5" />
+                  <!-- Penangkal Petir + Lafaz Allah -->
+                  <line x1="525" y1="68" x2="525" y2="35" stroke="#d97706"
+                    stroke-width="3" />
+                  <circle cx="525" cy="27" r="9" fill="#fbbf24" stroke="#92400e"
+                    stroke-width="1.5" />
+                  <text x="525" y="30" text-anchor="middle" font-size="9"
+                    font-weight="bold" fill="#064e3b">الله</text>
+
+                  <!-- Elevation Labels Right -->
+                  <text x="675" y="35" font-size="9.5" font-weight="bold"
+                    fill="#334155">EL. +13.000 (Puncak)</text>
+                  <text x="675" y="135" font-size="9.5" font-weight="bold"
+                    fill="#334155">EL. +8.350 (Kubah)</text>
+                  <text x="675" y="175" font-size="9.5" font-weight="bold"
+                    fill="#334155">EL. +6.500 (Dak Atap)</text>
+                  <text x="675" y="330" font-size="9.5" font-weight="bold"
+                    fill="#334155">EL. ±0.000 (Lantai)</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 space-y-4">
+              <h3 class="text-xl font-bold text-slate-900">Karakter Fasad &
+                Kubah</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Tampak samping utara memadukan arsitektur masjid tropis modern
+                dengan ornamen islami yang terang dan sejuk:
+              </p>
+              <ul class="space-y-3 text-sm">
+                <li class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+                  <strong class="text-emerald-900 block">Kubah Galvalum Diameter
+                    5m</strong>
+                  <span class="text-xs text-slate-600">Dilengkapi mahkota lafaz
+                    Allah SUS304 dan instalasi penangkal petir di elevasi
+                    +13.000 m.</span>
+                </li>
+                <li class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+                  <strong class="text-emerald-900 block">Terawangan Beton GRC &
+                    Canopy</strong>
+                  <span class="text-xs text-slate-600">Memberikan pencahayaan
+                    alami dan sirkulasi udara silang di seluruh lengkung
+                    selasar.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- TAB 3: RINGKASAN SPESIFIKASI TEKNIS -->
+          <div id="designTabSpek"
+            class="hidden grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200">
+              <span
+                class="text-xs font-bold uppercase text-emerald-800">Struktur &
+                Beton</span>
+              <h4 class="text-lg font-bold text-slate-900 mt-1">Konstruksi
+                Bertulang</h4>
+              <ul class="mt-3 space-y-2 text-xs text-slate-600">
+                <li>• Pondasi cakar ayam 80cm × 80cm & sloof 20×30</li>
+                <li>• Kolom utama struktur 40/40 (19,2 m³)</li>
+                <li>• Balok dak atap 20/40 & dak beton tebal 12 cm (240 m²)</li>
+              </ul>
+            </div>
+            <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200">
+              <span
+                class="text-xs font-bold uppercase text-emerald-800">Arsitektur
+                & Lantai</span>
+              <h4 class="text-lg font-bold text-slate-900 mt-1">Finishing &
+                Kenyamanan</h4>
+              <ul class="mt-3 space-y-2 text-xs text-slate-600">
+                <li>• Pemasangan lantai granit 60×60 seluas 240 m²</li>
+                <li>• Waterproofing membrane dak atap 240 m²</li>
+                <li>• Plafond gypsum, dinding terawangan GRC 62 m², dan pintu
+                  aluminium double</li>
+              </ul>
+            </div>
+            <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200">
+              <span class="text-xs font-bold uppercase text-emerald-800">Kubah &
+                Utilitas</span>
+              <h4 class="text-lg font-bold text-slate-900 mt-1">MEP & Penangkal
+                Petir</h4>
+              <ul class="mt-3 space-y-2 text-xs text-slate-600">
+                <li>• Kubah masjid diameter 5m + 16 unit jendela leher
+                  kubah</li>
+                <li>• Instalasi penangkal petir & pipa downspout 4" (20
+                  batang)</li>
+                <li>• Lampu downlight Philips 12W & instalasi titik listrik
+                  terstandar</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: RINCIAN RAB INTERAKTIF -->
+    <section id="rab"
+      class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 print-break">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <span
+            class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-900">Lampiran
+            1 • Transparansi Anggaran</span>
+          <h2
+            class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mt-3">
+            Rencana Anggaran Biaya (RAB)
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
+            Rincian biaya dibagi ke dalam 9 kelompok pekerjaan agar jamaah dan
+            donatur dapat melihat alokasi dana secara transparan.
+          </p>
+        </div>
+
+        <!-- Search RAB Input -->
+        <div class="w-full md:w-72 no-print">
+          <div class="relative">
+            <input id="rabSearchInput" type="text"
+              oninput="filterRAB(this.value)"
+              placeholder="Cari item (misal: granit, kubah)..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"
+              fill="none" stroke="currentColor" stroke-width="2"
+              viewBox="0 0 24 24"><path stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proporsi Anggaran Visual Bar -->
+      <div
+        class="mt-8 bg-white rounded-3xl p-6 border border-stone-200 shadow-sm">
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <span
+            class="text-xs font-bold uppercase tracking-wider text-slate-500">Proporsi
+            Alokasi Dana Terbesar</span>
+          <span class="text-sm font-extrabold text-emerald-950">Grand Total: Rp
+            926.162.414</span>
+        </div>
+
+        <!-- Stacked Horizontal Bar -->
+        <div class="w-full h-4 rounded-full overflow-hidden flex bg-stone-100">
+          <div style="width: 46.6%" class="bg-emerald-900"
+            title="C. Konstruksi Beton: 46.6%"></div>
+          <div style="width: 17.2%" class="bg-emerald-600"
+            title="E. Pekerjaan Lantai: 17.2%"></div>
+          <div style="width: 16.6%" class="bg-amber-500"
+            title="I. Pekerjaan Kubah: 16.6%"></div>
+          <div style="width: 8.0%" class="bg-amber-300"
+            title="D. Pekerjaan Dinding: 8.0%"></div>
+          <div style="width: 6.4%" class="bg-teal-500"
+            title="F. Plafond & Cat: 6.4%"></div>
+          <div style="width: 5.2%" class="bg-slate-400"
+            title="A, B, G, H Lainnya: 5.2%"></div>
+        </div>
+
+        <div
+          class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-4 text-xs">
+          <div class="flex items-center gap-2"><span
+              class="w-3 h-3 rounded-sm bg-emerald-900 shrink-0"></span><span
+              class="text-slate-600">Beton (46,6%)</span></div>
+          <div class="flex items-center gap-2"><span
+              class="w-3 h-3 rounded-sm bg-emerald-600 shrink-0"></span><span
+              class="text-slate-600">Lantai & Dak (17,2%)</span></div>
+          <div class="flex items-center gap-2"><span
+              class="w-3 h-3 rounded-sm bg-amber-500 shrink-0"></span><span
+              class="text-slate-600">Kubah (16,6%)</span></div>
+          <div class="flex items-center gap-2"><span
+              class="w-3 h-3 rounded-sm bg-amber-300 shrink-0"></span><span
+              class="text-slate-600">Dinding (8,0%)</span></div>
+          <div class="flex items-center gap-2"><span
+              class="w-3 h-3 rounded-sm bg-teal-500 shrink-0"></span><span
+              class="text-slate-600">Plafond & Cat (6,4%)</span></div>
+          <div class="flex items-center gap-2"><span
+              class="w-3 h-3 rounded-sm bg-slate-400 shrink-0"></span><span
+              class="text-slate-600">Lainnya (5,2%)</span></div>
+        </div>
+      </div>
+
+      <!-- Accordion Container (Diisi via JavaScript agar rapi & mudah dicari) -->
+      <div id="rabAccordionContainer" class="mt-6 space-y-3"></div>
+
+      <!-- Grand Total Banner -->
+      <div
+        class="mt-6 bg-emerald-950 text-white rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
+        <div>
+          <span
+            class="text-xs font-bold uppercase tracking-wider text-amber-300">Total
+            Keseluruhan Anggaran (A – I)</span>
+          <p class="text-xs text-emerald-200 mt-0.5">Sesuai Proposal Renovasi
+            Masjid Al-Iman Perum. Permata Wisata 2026</p>
+        </div>
+        <div
+          class="text-2xl sm:text-3xl font-extrabold text-amber-300 font-mono">
+          Rp 926.162.414
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: TRANSPARANSI & MADING DIGITAL -->
+    <section id="transparansi"
+      class="py-16 bg-stone-100 border-y border-stone-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <span
+              class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-900">VII.
+              Sumber Pendanaan & Akuntabilitas</span>
+            <h2
+              class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">
+              Mading Digital Transparansi Kas Pembangunan
+            </h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Sebagaimana komitmen panitia dalam proposal untuk melaporkan
+              setiap penerimaan dan pengeluaran secara berkala di mading masjid,
+              website ini menyajikan rekapitulasi yang dapat diakses jamaah dan
+              donatur kapan saja.
+            </p>
+            <div
+              class="p-4 rounded-2xl bg-white border border-stone-200 space-y-2">
+              <h4
+                class="text-xs font-bold uppercase tracking-wider text-emerald-900">Sumber
+                Pendanaan Resmi:</h4>
+              <ul class="text-xs text-slate-600 space-y-1.5">
+                <li>1. Kas Pembangunan Masjid Al-Iman</li>
+                <li>2. Sumbangan warga Perum. Permata Wisata</li>
+                <li>3. Para dermawan, donatur & pihak sponsor</li>
+                <li>4. Perorangan, organisasi, instansi pemerintah/swasta</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Contoh Tampilan Laporan Masuk Terbaru (Mock Data Presentasi) -->
+          <div
+            class="lg:col-span-7 bg-white rounded-3xl p-6 border border-stone-200 shadow-sm">
+            <div
+              class="flex items-center justify-between pb-4 border-b border-stone-100">
+              <div>
+                <h3 class="text-base font-bold text-slate-900"> Log
+                  Penerimaan Donasi (Preview Konsep)</h3>
+                <p class="text-xs text-slate-500">Terhubung dengan catatan
+                  Bendahara Pembangunan</p>
+              </div>
+              <span
+                class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Update
+                Berkala</span>
+            </div>
+
+            <div class="divide-y divide-stone-100 mt-2 text-sm">
+              <div class="py-3 flex items-center justify-between gap-4">
+                <div>
+                  <p class="font-bold text-slate-800">Saldo Awal Kas Pembangunan
+                    Al-Iman</p>
+                  <p class="text-xs text-slate-500">Saldo Terakhir di Rekening Al-Iman •
+                    23 Nov 2026</p>
+                </div>
+                <span class="font-extrabold text-emerald-800 font-mono">+ Rp
+                  23.089.821</span>
+              </div>
+              <div class="py-3 flex items-center justify-between gap-4">
+                <div>
+                  <p class="font-bold text-slate-800">Hamba Allah — Warga
+                    Permata Wisata (Internal) & QRIS</p>
+                  <p class="text-xs text-slate-500">Transfer BSI • per 14 Des
+                    2026</p>
+                </div>
+                <span class="font-extrabold text-emerald-800 font-mono">+ Rp
+                  5.850.000</span>
+              </div>
+              <div class="py-3 flex items-center justify-between gap-4">
+                <div>
+                  <p class="font-bold text-slate-800">Hamba Allah — Warga
+                    diluar Permata Wisata (Eksternal) & QRIS</p>
+                  <p class="text-xs text-slate-500">Transfer BSI • per 14 Des
+                    2026</p>
+                </div>
+                <span class="font-extrabold text-emerald-800 font-mono">+ Rp
+                  52.100.000</span>
+              </div>
+            </div>
+
+            <div
+              class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs">
+              <span class="text-slate-500">*Data diatas adalah realtime sesuai tanggal yang tertera. Akan diupdate secara berkala</span>
+              <span class="font-bold text-emerald-900">Total: Rp
+                81.039.821</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: KANAL DONASI RESMI & KONFIRMASI -->
+    <section id="donasi"
+      class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span
+          class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-900">VIII.
+          Rekening Resmi Kepanitiaan</span>
+        <h2
+          class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mt-3">
+          Salurkan Infaq & Wakaf Terbaik Anda
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">
+          Sekecil apapun bantuan dana yang Bapak/Ibu berikan sangat berarti bagi
+          terwujudnya renovasi Masjid Al-Iman.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-10 items-stretch">
+
+        <!-- Card 1: Rekening BSI & Konfirmasi WA -->
+        <div
+          class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div
+              class="flex items-center justify-between gap-4 pb-5 border-b border-stone-100">
+              <div>
+                <span
+                  class="text-xs font-bold uppercase tracking-wider text-emerald-800">Transfer
+                  Bank Syariah</span>
+                <h3 class="text-xl font-extrabold text-slate-900 mt-1">Bank
+                  Syariah Indonesia (BSI)</h3>
+              </div>
+              <div
+                class="px-3.5 py-2 rounded-xl bg-emerald-900 text-amber-300 font-extrabold text-sm tracking-wide">
+                BSI
+              </div>
+            </div>
+
+            <div
+              class="mt-6 p-5 rounded-2xl bg-stone-50 border border-stone-200">
+              <span class="text-xs font-semibold text-slate-500">Nomor Rekening
+                Resmi:</span>
+              <div
+                class="flex flex-wrap items-center justify-between gap-3 mt-1">
+                <span
+                  class="text-2xl sm:text-3xl font-extrabold text-emerald-950 font-mono tracking-wider">7398997098</span>
+                <button
+                  onclick="copyText('7398997098', 'Nomor rekening BSI 7398997098 berhasil disalin!')"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold transition shadow-sm">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor"
+                    stroke-width="2" viewBox="0 0 24 24"><path
+                      stroke-linecap="round" stroke-linejoin="round"
+                      d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                  <span>Salin Rekening</span>
+                </button>
+              </div>
+              <p class="text-sm font-bold text-slate-700 mt-3">
+                a.n. Pembangunan Al-Iman Permata Wisata
+              </p>
+            </div>
+
+            <!-- Kontak Konfirmasi WhatsApp -->
+            <div class="mt-6">
+              <h4
+                class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Konfirmasi
+                Transfer via WhatsApp Panitia:</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a
+                  href="https://wa.me/62818838344?text=Assalamualaikum%20Pak%20Hari%20Purwanto,%20saya%20ingin%20konfirmasi%20donasi%20untuk%20Renovasi%20Masjid%20Al-Iman%20Permata%20Wisata."
+                  target="_blank" rel="noopener"
+                  class="flex items-center justify-between p-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition group">
+                  <div>
+                    <span class="block text-xs font-bold text-emerald-950">Hari
+                      Purwanto (Bendahara)</span>
+                    <span
+                      class="block text-xs text-emerald-800 font-mono mt-0.5">0818-838-344</span>
+                  </div>
+                  <span
+                    class="px-2.5 py-1 rounded-lg bg-emerald-800 text-white text-[11px] font-bold group-hover:bg-emerald-900">Chat
+                    WA</span>
+                </a>
+
+                <a
+                  href="https://wa.me/62895321034522?text=Assalamualaikum%20Pak%20Lukman%20Prasetyo,%20saya%20ingin%20konfirmasi%20donasi%20untuk%20Renovasi%20Masjid%20Al-Iman%20Permata%20Wisata."
+                  target="_blank" rel="noopener"
+                  class="flex items-center justify-between p-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition group">
+                  <div>
+                    <span
+                      class="block text-xs font-bold text-emerald-950">Lukman
+                      Prasetyo (Panitia)</span>
+                    <span
+                      class="block text-xs text-emerald-800 font-mono mt-0.5">0895-3210-34522</span>
+                  </div>
+                  <span
+                    class="px-2.5 py-1 rounded-lg bg-emerald-800 text-white text-[11px] font-bold group-hover:bg-emerald-900">Chat
+                    WA</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="mt-6 pt-4 border-t border-stone-100 text-xs text-slate-500">
+            Mohon mencantumkan keterangan <strong>"Renovasi Masjid"</strong>
+            atau mengirimkan bukti transfer agar tercatat dalam laporan kas
+            pembangunan bulanan.
+          </div>
+        </div>
+
+        <!-- Card 2: QRIS Pembangunan Al Iman -->
+        <div
+          class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm flex flex-col items-center text-center justify-between">
+          <div class="w-full">
+            <div
+              class="flex items-center justify-between text-xs font-bold text-slate-500 pb-3 border-b border-stone-100">
+              <span>QRIS STANDAR NASIONAL</span>
+              <span class="text-emerald-800">GPN</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-4">PEMBANGUNAN
+              AL IMAN</h3>
+            <p class="text-xs font-mono text-slate-500 mt-0.5">NMID:
+              ID1026660646054</p>
+          </div>
+
+          <!-- Crisp Stylized QRIS Preview Box -->
+          <div
+            class="my-5 p-4 rounded-2xl bg-stone-50 border-2 border-dashed border-emerald-800/30 flex flex-col items-center">
+            <img
+              src="images/bsi-qris-pembangunan.png"
+              alt="QRIS Pembangunan Al Iman - NMID ID1026660646054"
+              class="w-full max-w-[280px] h-auto mx-auto bg-white p-2 rounded-lg">
+
+            <!-- Contoh tombol unduh agar donatur bisa menyimpan QRIS ke galeri HP -->
+            <a
+            <button
+              class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-sm font-bold transition shadow-sm"
+              href="images/bsi-qris-pembangunan.png"
+              download="QRIS-Pembangunan-Masjid-Al-Iman.png">
+              Simpan Gambar QRIS
+            </button>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: SUSUNAN PANITIA & LEGALITAS DKM -->
+    <section id="kepanitiaan" class="py-16 bg-white border-t border-stone-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <span
+            class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-stone-100 text-slate-700">Legalitas
+            & Pengesahan</span>
+          <h2
+            class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-3">
+            Susunan Panitia Pembangunan & Pengurus DKM
+          </h2>
+          <p class="text-slate-600 text-sm mt-2">
+            Dibentuk berdasarkan hasil musyawarah Pengurus DKM, Pengurus
+            RT.04/RW.04, dan tokoh masyarakat Perum. Permata Wisata.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-8">
+          <div
+            class="p-5 rounded-2xl bg-emerald-950 text-white border border-amber-400/40">
+            <span
+              class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Ketua
+              DKM & Panitia</span>
+            <h3 class="text-base font-bold mt-1.5">DR. KH. Masrur Anhar</h3>
+            <p class="text-xs text-emerald-200 mt-1">0856-1228-435</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200">
+            <span
+              class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Dewan
+              Pembina</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1.5">H. Budi
+              Mulyono</h3>
+            <p class="text-xs text-slate-500 mt-1">0813-1796-9694</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200">
+            <span
+              class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Sekretaris</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1.5">Istanto</h3>
+            <p class="text-xs text-slate-500 mt-1">0813-1804-7225</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200">
+            <span
+              class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Bendahara</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1.5">Hari
+              Purwanto</h3>
+            <p class="text-xs text-slate-500 mt-1">0818-838-344</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200">
+            <span
+              class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Sie
+              Pembangunan</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1.5">Hidayat</h3>
+            <p class="text-xs text-slate-500 mt-1">0813-9929-4422</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer
+      class="bg-emerald-950 text-emerald-100 py-12 border-t border-emerald-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-emerald-800/70">
+          <div class="md:col-span-7 space-y-3">
+            <h3 class="text-lg font-extrabold text-white">DKM MASJID AL-IMAN
+              PERMATA WISATA</h3>
+            <p class="text-sm text-emerald-200/90 max-w-xl leading-relaxed">
+              Perum. Permata Wisata, RT.04/RW.04, Desa Cimuning, Kec.
+              Mustikajaya, Kota Bekasi - Jawa Barat.
+            </p>
+            <p class="text-xs text-amber-300 italic pt-1">
+              "Jazakumullah khairan katsira atas doa, dukungan, dan partisipasi kaum muslimin sekalian."
+            </p>
+          </div>
+          <div
+            class="md:col-span-5 md:text-right space-y-2 text-xs text-emerald-200">
+            <p class="font-bold text-white uppercase tracking-wider">Kontak
+              Sekretariat Panitia</p>
+            <p>Hari Purwanto: 0818-838-344</p>
+            <p>Lukman Prasetyo: 0895-3210-34522</p>
+            <p class="pt-2 text-emerald-400">No. Proposal: 001/PanPem
+              Al-Iman/XII/2026</p>
+          </div>
+        </div>
+        <div
+          class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-emerald-400 gap-2">
+          <span>Portal Digital Proposal Pembangunan Masjid Al-Iman • 2026</span>
+          <span>Wassalamu'alaikum Warahmatullahi Wabarakatuh</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+    // Data Lengkap RAB dari Lampiran 1 Proposal (9 Kelompok Pekerjaan)
+    const rabData = [
+      {
+        code: 'A',
+        title: 'Preparation (Persiapan)',
+        subtotal: 20500000,
+        items: [
+          { no: 1, name: 'Mobilisasi & Demobilisasi', qty: '1', unit: 'ls', price: 3000000, cost: 3000000 },
+          { no: 2, name: 'Kontrakan pekerja', qty: '6', unit: 'bln', price: 1250000, cost: 7500000 },
+          { no: 3, name: 'Bongkar Atap dan kanopi existing', qty: '1', unit: 'ls', price: 10000000, cost: 10000000 },
+        ]
+      },
+      {
+        code: 'B',
+        title: 'Pekerjaan Tanah dan Pondasi',
+        subtotal: 5721560,
+        items: [
+          { no: 1, name: 'Galian tanah pondasi', qty: '12.8', unit: 'm3', price: 195000, cost: 2496000 },
+          { no: 2, name: 'Galian sloof', qty: '2.17', unit: 'm3', price: 195000, cost: 423150 },
+          { no: 3, name: 'Urugan tanah kembali', qty: '19.72', unit: 'm3', price: 26000, cost: 512720 },
+          { no: 4, name: 'Urugan pasir bawah pondasi dan sloof', qty: '1.9', unit: 'm3', price: 685100, cost: 1301690 },
+          { no: 5, name: 'Lantai kerja bawah pondasi dan sloof', qty: '0.95', unit: 'm3', price: 1040000, cost: 988000 },
+        ]
+      },
+      {
+        code: 'C',
+        title: 'Pekerjaan Konstruksi Beton',
+        subtotal: 431986518,
+        items: [
+          { no: 1, name: 'Pondasi cakar ayam 80cm x 80cm', qty: '3.84', unit: 'm3', price: 5161188, cost: 19818961 },
+          { no: 2, name: 'Pek. Sloof 20x30', qty: '1.86', unit: 'm3', price: 5614810, cost: 10443546 },
+          { no: 3, name: 'Kolom 40/40', qty: '19.2', unit: 'm3', price: 9204759, cost: 176731374 },
+          { no: 4, name: 'Balok 20/40 Dak atap', qty: '13.68', unit: 'm3', price: 7108477, cost: 97243959 },
+          { no: 5, name: 'Dak beton tebal 12cm', qty: '28.8', unit: 'm3', price: 4435718, cost: 127748677 },
+        ]
+      },
+      {
+        code: 'D',
+        title: 'Pekerjaan Dinding',
+        subtotal: 74204000,
+        items: [
+          { no: 1, name: 'Pas. dinding hebel 7,5cm', qty: '10', unit: 'm2', price: 159900, cost: 1599000 },
+          { no: 2, name: 'Plaster + aci', qty: '100', unit: 'm2', price: 96850, cost: 9685000 },
+          { no: 3, name: 'Dinding terawangan beton GRC', qty: '62', unit: 'm2', price: 910000, cost: 56420000 },
+          { no: 4, name: 'Pintu samping aluminium double 2x 0,8m x 2,1m', qty: '1', unit: 'Unit', price: 6500000, cost: 6500000 },
+        ]
+      },
+      {
+        code: 'E',
+        title: 'Pekerjaan Lantai & Dak',
+        subtotal: 159172944,
+        items: [
+          { no: 1, name: 'Pas. Granit Lantai 60x60', qty: '240', unit: 'm2', price: 413221, cost: 99172944 },
+          { no: 2, name: 'Water proofing membrane dak atap', qty: '240', unit: 'm2', price: 250000, cost: 60000000 },
+        ]
+      },
+      {
+        code: 'F',
+        title: 'Pekerjaan Plafond dan Pengecatan',
+        subtotal: 59424430,
+        items: [
+          { no: 1, name: 'Plafond gypsum', qty: '240', unit: 'm2', price: 156117, cost: 37468080 },
+          { no: 2, name: 'Pengecatan dinding', qty: '100', unit: 'm2', price: 64578, cost: 6457750 },
+          { no: 3, name: 'Pengecatan plafond', qty: '240', unit: 'm2', price: 64578, cost: 15498600 },
+        ]
+      },
+      {
+        code: 'G',
+        title: 'Pekerjaan Elektrikal Bangunan Tambahan',
+        subtotal: 7565000,
+        items: [
+          { no: 1, name: 'Instalasi lampu', qty: '10', unit: 'titik', price: 260000, cost: 2600000 },
+          { no: 2, name: 'Instalasi stop kontak', qty: '2', unit: 'titik', price: 260000, cost: 520000 },
+          { no: 3, name: 'Instalasi lampu strip', qty: '2', unit: 'titik', price: 260000, cost: 520000 },
+          { no: 4, name: 'Lampu downlight Philips 12 watt', qty: '10', unit: 'titik', price: 110500, cost: 1105000 },
+          { no: 5, name: 'Stop kontak Broco', qty: '4', unit: 'titik', price: 70000, cost: 280000 },
+          { no: 6, name: 'Saklar tunggal', qty: '1', unit: 'titik', price: 50000, cost: 50000 },
+          { no: 7, name: 'Saklar seri', qty: '2', unit: 'titik', price: 70000, cost: 140000 },
+          { no: 8, name: 'Kabel 2x1,5mm + conduit', qty: '2', unit: 'roll', price: 475000, cost: 950000 },
+          { no: 9, name: 'Kabel 2x2,5mm + conduit', qty: '2', unit: 'roll', price: 700000, cost: 1400000 },
+        ]
+      },
+      {
+        code: 'H',
+        title: 'Pekerjaan Plumbing',
+        subtotal: 14000000,
+        items: [
+          { no: 1, name: 'Pipa downspout 4"', qty: '20', unit: 'btng', price: 600000, cost: 12000000 },
+          { no: 2, name: 'Asesories plumbing', qty: '1', unit: 'ls', price: 2000000, cost: 2000000 },
+        ]
+      },
+      {
+        code: 'I',
+        title: 'Pekerjaan Kubah Masjid',
+        subtotal: 153587962,
+        items: [
+          { no: 1, name: 'Balok beton 20/40', qty: '1.6', unit: 'm3', price: 7108477, cost: 11373562 },
+          { no: 2, name: 'Pas. Dinding hebel', qty: '4', unit: 'm2', price: 159900, cost: 639600 },
+          { no: 3, name: 'Plaster aci', qty: '8', unit: 'm2', price: 96850, cost: 774800 },
+          { no: 4, name: 'Profilan ornament', qty: '82', unit: 'm1', price: 400000, cost: 32800000 },
+          { no: 5, name: 'Jendela kecil aluminium kaca mati', qty: '16', unit: 'unit', price: 1500000, cost: 24000000 },
+          { no: 6, name: 'Kubah masjid dia. 5m', qty: '1', unit: 'ls', price: 75000000, cost: 75000000 },
+          { no: 7, name: 'Instalasi Penangkal petir', qty: '1', unit: 'ls', price: 5000000, cost: 5000000 },
+          { no: 8, name: 'Cat tembok kubah', qty: '1', unit: 'ls', price: 4000000, cost: 4000000 },
+        ]
+      }
+    ];
+
+    const TOTAL_BUDGET = 926162414;
+
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num).toLocaleString('id-ID');
+    }
+
+    // Render Accordion RAB
+    function renderRAB(filterQuery = '') {
+      const container = document.getElementById('rabAccordionContainer');
+      const query = filterQuery.trim().toLowerCase();
+      container.innerHTML = '';
+
+      rabData.forEach((cat, idx) => {
+        const filteredItems = query
+          ? cat.items.filter(item => item.name.toLowerCase().includes(query) || cat.title.toLowerCase().includes(query))
+          : cat.items;
+
+        if (filteredItems.length === 0) return;
+
+        const isOpenByDefault = idx === 2 || idx === 8 || query.length > 0; // Buka Beton & Kubah secara default
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm';
+
+        card.innerHTML = `
+          <button onclick="toggleAccordion('rab-body-${cat.code}', 'rab-icon-${cat.code}')" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-stone-50 transition">
+            <div class="flex items-center gap-3.5">
+              <span class="w-8 h-8 rounded-xl bg-emerald-900 text-amber-300 font-extrabold text-sm flex items-center justify-center shrink-0">
+                ${cat.code}
+              </span>
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">${cat.title}</h3>
+                <span class="text-xs text-slate-500">${filteredItems.length} item pekerjaan</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-sm sm:text-base font-extrabold text-emerald-950 font-mono">${formatRupiah(cat.subtotal)}</span>
+              <svg id="rab-icon-${cat.code}" class="w-5 h-5 text-slate-400 transform transition-transform ${isOpenByDefault ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </div>
+          </button>
+
+          <div id="rab-body-${cat.code}" class="${isOpenByDefault ? '' : 'hidden'} border-t border-stone-100 overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[540px]">
+              <thead>
+                <tr class="bg-stone-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-stone-200">
+                  <th class="py-2.5 px-4 w-12">No</th>
+                  <th class="py-2.5 px-4">Item Pekerjaan</th>
+                  <th class="py-2.5 px-4 text-right">Volume</th>
+                  <th class="py-2.5 px-4">Satuan</th>
+                  <th class="py-2.5 px-4 text-right">Harga Satuan</th>
+                  <th class="py-2.5 px-4 text-right">Jumlah Biaya</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-100 text-xs sm:text-sm">
+                ${filteredItems.map(item => `
+                  <tr class="hover:bg-emerald-50/40">
+                    <td class="py-2.5 px-4 text-slate-500 font-mono">${item.no}</td>
+                    <td class="py-2.5 px-4 font-medium text-slate-800">${item.name}</td>
+                    <td class="py-2.5 px-4 text-right font-mono text-slate-600">${item.qty}</td>
+                    <td class="py-2.5 px-4 text-slate-500">${item.unit}</td>
+                    <td class="py-2.5 px-4 text-right font-mono text-slate-600">${formatRupiah(item.price)}</td>
+                    <td class="py-2.5 px-4 text-right font-bold font-mono text-slate-900">${formatRupiah(item.cost)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleAccordion(bodyId, iconId) {
+      const body = document.getElementById(bodyId);
+      const icon = document.getElementById(iconId);
+      body.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+
+    function filterRAB(value) {
+      renderRAB(value);
+    }
+
+    // Tab Switcher Desain
+    function switchDesignTab(tab) {
+      const tabs = ['denah', 'tampak', 'spek'];
+      tabs.forEach(t => {
+        const panel = document.getElementById(`designTab${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        const btn = document.getElementById(`tabBtn${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        if (t === tab) {
+          panel.classList.remove('hidden');
+          panel.classList.add('grid');
+          btn.classList.add('bg-amber-400', 'text-emerald-950');
+          btn.classList.remove('text-emerald-100');
+        } else {
+          panel.classList.add('hidden');
+          panel.classList.remove('grid');
+          btn.classList.remove('bg-amber-400', 'text-emerald-950');
+          btn.classList.add('text-emerald-100');
+        }
+      });
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    // Simulation Drawer Toggle & Live Calculator
+    function toggleSimulationDrawer() {
+      document.getElementById('simulationPanel').classList.toggle('hidden');
+    }
+
+    function updateSimulatedFund(val) {
+      const collected = Number(val);
+      const remaining = Math.max(0, TOTAL_BUDGET - collected);
+      const percent = ((collected / TOTAL_BUDGET) * 100).toFixed(1);
+
+      document.getElementById('simRange').value = collected;
+      document.getElementById('simPercentLabel').textContent = `${percent}%`;
+      document.getElementById('heroProgressPercent').textContent = `${percent}%`;
+      document.getElementById('heroProgressBar').style.width = `${Math.min(100, percent)}%`;
+      document.getElementById('heroCollectedAmount').textContent = formatRupiah(collected);
+      document.getElementById('heroRemainingAmount').textContent = formatRupiah(remaining);
+    }
+
+    // Copy Clipboard Helper (iFrame safe)
+    function copyText(text, successMsg) {
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Silakan salin nomor rekening secara manual: ' + text);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3000);
+    }
+
+    // Inisialisasi halaman saat dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      renderRAB();
+    });
+    updateSimulatedFund(81039821);
+  </script>
+  </body>
+</html>
